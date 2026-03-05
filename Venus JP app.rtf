@@ -1,0 +1,582 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-HK">\
+<head>\
+  <meta charset="UTF-8">\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+  <title>\uc0\u26085 \u26412 \u26053 \u34892 \u27387 \u33457 \u20998 \u24115 App</title>\
+  <!-- \uc0\u36617 \u20837  Tailwind CSS -->\
+  <script src="https://cdn.tailwindcss.com"></script>\
+  <!-- \uc0\u36617 \u20837  Lucide Icons -->\
+  <script src="https://unpkg.com/lucide@latest"></script>\
+  <style>\
+    /* \uc0\u38577 \u34255 \u25458 \u36600 \u20294 \u20445 \u30041 \u28414 \u21205 \u21151 \u33021  (\u32654 \u21270 ) */\
+    .no-scrollbar::-webkit-scrollbar \{\
+      display: none;\
+    \}\
+    .no-scrollbar \{\
+      -ms-overflow-style: none;\
+      scrollbar-width: none;\
+    \}\
+    /* \uc0\u32654 \u21270 \u26085 \u26399 \u36984 \u25799 \u22120 \u30340 \u22294 \u31034 \u38991 \u33394  */\
+    input[type="date"]::-webkit-calendar-picker-indicator \{\
+      cursor: pointer;\
+      opacity: 0.6;\
+      transition: 0.2s;\
+    \}\
+    input[type="date"]::-webkit-calendar-picker-indicator:hover \{\
+      opacity: 1;\
+    \}\
+  </style>\
+</head>\
+<body class="min-h-screen bg-pink-50 text-gray-800 font-sans p-4 md:p-8 flex justify-center">\
+  <div class="w-full max-w-md bg-white rounded-3xl shadow-xl overflow-hidden border border-pink-100 h-fit">\
+    \
+    <!-- \uc0\u38914 \u37096 \u27161 \u38988  -->\
+    <div class="bg-pink-400 p-6 text-white text-center relative shadow-sm">\
+      <h1 class="text-2xl font-bold flex items-center justify-center gap-2">\
+        <i data-lucide="heart" class="w-6 h-6 fill-pink-200 text-pink-200"></i>\
+        \uc0\u26085 \u26412 \u26053 \u34892 \u20998 \u24115 \
+        <i data-lucide="heart" class="w-6 h-6 fill-pink-200 text-pink-200"></i>\
+      </h1>\
+      <p class="text-pink-100 mt-1 text-sm font-medium">\uc0\u35352 \u37636 \u27599 \u19968 \u31558 \u28010 \u28459 \u33457 \u36027 </p>\
+      <button id="shareBtn" class="absolute top-4 right-14 p-2 bg-pink-500 rounded-full hover:bg-pink-600 transition" title="\uc0\u35079 \u35069 \u20998 \u20139 \u36899 \u32080 ">\
+        <i data-lucide="share-2" class="w-5 h-5"></i>\
+      </button>\
+      <button id="toggleSettingsBtn" class="absolute top-4 right-4 p-2 bg-pink-500 rounded-full hover:bg-pink-600 transition" title="\uc0\u35373 \u23450 ">\
+        <i data-lucide="settings" class="w-5 h-5"></i>\
+      </button>\
+    </div>\
+\
+    <!-- \uc0\u21295 \u29575 \u35373 \u23450  (\u38928 \u35373 \u38577 \u34255 ) -->\
+    <div id="settingsPanel" class="hidden p-4 bg-pink-50 border-b border-pink-100 text-sm flex items-center justify-between transition-all">\
+      <label class="font-medium text-pink-800 flex items-center gap-2">\
+        <i data-lucide="calculator" class="w-4 h-4"></i>\
+        \uc0\u35373 \u23450 \u21295 \u29575  (JPY to HKD):\
+      </label>\
+      <input type="number" id="exchangeRateInput" step="0.001" value="0.052" class="w-24 p-1 border border-pink-200 rounded text-right focus:outline-none focus:ring-2 focus:ring-pink-300">\
+    </div>\
+\
+    <!-- \uc0\u32317 \u35336 \u33287 \u20998 \u24115 \u21345 \u29255  -->\
+    <div class="p-6 bg-gradient-to-br from-white to-pink-50">\
+      <div class="bg-white rounded-2xl shadow-sm border border-pink-100 p-5 mb-6 relative overflow-hidden">\
+        <div class="absolute top-0 left-0 w-2 h-full bg-pink-400"></div>\
+        <p class="text-sm text-gray-500 mb-1">\uc0\u32317 \u25903 \u20986  (Total Spending)</p>\
+        <div class="flex items-baseline gap-2">\
+          <span id="totalJpyDisplay" class="text-3xl font-bold text-pink-600">\'a50</span>\
+          <span id="totalHkdDisplay" class="text-sm text-gray-400">\uc0\u8776  HK$0.00</span>\
+        </div>\
+        \
+        <div class="flex justify-between mt-4 pt-4 border-t border-gray-100 text-sm">\
+          <div class="text-center">\
+            <p class="text-gray-500 mb-1">\uc0\u30007 \u26379 \u21451 \u24050 \u20184 </p>\
+            <p id="bfTotalDisplay" class="font-semibold text-blue-600">\'a50</p>\
+          </div>\
+          <div class="text-center">\
+            <p class="text-gray-500 mb-1">\uc0\u22899 \u26379 \u21451 \u24050 \u20184 </p>\
+            <p id="gfTotalDisplay" class="font-semibold text-red-500">\'a50</p>\
+          </div>\
+        </div>\
+\
+        <!-- \uc0\u20998 \u24115 \u32080 \u26524  -->\
+        <div id="settlementDisplay" class="mt-4 p-3 bg-pink-50 rounded-xl text-center border border-pink-100 text-sm font-medium text-pink-800">\
+          \uc0\u30446 \u21069 \u28961 \u38920 \u20998 \u24115 \
+        </div>\
+        \
+        <!-- AI \uc0\u26053 \u31243 \u20998 \u26512  -->\
+        <div class="mt-4">\
+          <div id="insightResult" class="hidden p-4 bg-gradient-to-r from-pink-100 to-purple-100 rounded-xl border border-pink-200 relative">\
+            <div class="absolute -top-3 -left-2 bg-white rounded-full p-1 shadow-sm border border-pink-100">\
+              <i data-lucide="bot" class="w-5 h-5 text-purple-500"></i>\
+            </div>\
+            <p id="insightText" class="text-sm text-gray-700 font-medium leading-relaxed pl-2"></p>\
+          </div>\
+          <button id="generateInsightBtn" class="w-full flex items-center justify-center gap-2 py-2 px-4 bg-purple-50 hover:bg-purple-100 text-purple-600 rounded-xl text-sm font-medium transition disabled:opacity-50 border border-purple-100">\
+            <i data-lucide="sparkles" class="w-4 h-4"></i>\
+            <span id="insightBtnText">\uc0\u10024  AI \u20998 \u26512 \u25105 \u20497 \u30340 \u28040 \u36027 \u32722 \u24931 </span>\
+          </button>\
+        </div>\
+      </div>\
+\
+      <!-- \uc0\u37679 \u35492 \u25552 \u31034  -->\
+      <div id="apiError" class="hidden mb-4 p-3 bg-red-50 text-red-500 text-sm rounded-xl border border-red-100 text-center"></div>\
+\
+      <!-- AI \uc0\u26234 \u33021 \u36664 \u20837  -->\
+      <div class="mb-6 p-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-100 shadow-sm">\
+        <label class="block text-xs font-bold text-purple-700 mb-2 flex items-center gap-1">\
+          <i data-lucide="sparkles" class="w-3 h-3"></i> AI \uc0\u26234 \u33021 \u35352 \u24115  (\u33258 \u21205 \u22635 \u23531 \u34920 \u21934 )\
+        </label>\
+        <div class="flex gap-2">\
+          <input type="text" id="magicInput" placeholder="\uc0\u20363 \u65306 \u30007 \u26379 \u21451 \u29748 \u26085 \u29992  500\u20870  \u36023 \u37326 \u39154 " class="flex-1 px-3 py-2 border border-purple-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 bg-white">\
+          <button id="magicSubmitBtn" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-2 rounded-lg text-sm font-medium transition disabled:opacity-50 flex items-center gap-1 shrink-0">\
+            <span id="magicBtnText">\uc0\u10024  \u22635 \u23531 </span>\
+          </button>\
+        </div>\
+      </div>\
+\
+      <!-- \uc0\u26032 \u22686 \u25903 \u20986 \u34920 \u21934  -->\
+      <form id="expenseForm" class="space-y-4">\
+        <div class="flex gap-3">\
+          <div class="flex-1">\
+            <label class="block text-xs font-medium text-gray-500 mb-1">\uc0\u37329 \u38989  (\u26085 \u20803 )</label>\
+            <div class="relative">\
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">\'a5</span>\
+              <input type="number" id="amountInput" placeholder="0" required class="w-full pl-8 pr-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-transparent transition">\
+            </div>\
+          </div>\
+          <div class="flex-1">\
+            <label class="block text-xs font-medium text-gray-500 mb-1">\uc0\u25563 \u31639 \u28207 \u24163 </label>\
+            <div id="previewHkd" class="w-full px-4 py-2 bg-gray-50 border border-gray-100 rounded-xl text-gray-500 h-[42px] flex items-center">\
+              HK$ 0.00\
+            </div>\
+          </div>\
+        </div>\
+\
+        <div class="flex gap-3">\
+          <div class="flex-1">\
+            <label class="block text-xs font-medium text-gray-500 mb-1">\uc0\u20998 \u39006 </label>\
+            <select id="categoryInput" class="w-full px-3 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 appearance-none bg-white">\
+              <option value="\uc0\u39154 \u39135 ">\u39154 \u39135 </option>\
+              <option value="\uc0\u36092 \u29289 ">\u36092 \u29289 </option>\
+              <option value="\uc0\u25645 \u36554 ">\u25645 \u36554 </option>\
+              <option value="\uc0\u20303 \u23487 ">\u20303 \u23487 </option>\
+              <option value="\uc0\u27231 \u31080 ">\u27231 \u31080 </option>\
+              <option value="\uc0\u20854 \u20182 \u20132 \u36890 ">\u20854 \u20182 \u20132 \u36890 </option>\
+            </select>\
+          </div>\
+          <div class="flex-1">\
+            <label class="block text-xs font-medium text-gray-500 mb-1">\uc0\u20184 \u27454 \u32773 </label>\
+            <select id="payerInput" class="w-full px-3 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 appearance-none bg-white">\
+              <option value="\uc0\u30007 \u26379 \u21451 ">\u30007 \u26379 \u21451 </option>\
+              <option value="\uc0\u22899 \u26379 \u21451 ">\u22899 \u26379 \u21451 </option>\
+            </select>\
+          </div>\
+        </div>\
+\
+        <div class="flex gap-3">\
+          <div class="w-1/3">\
+            <label class="block text-xs font-medium text-gray-500 mb-1">\uc0\u26085 \u26399 </label>\
+            <input type="date" id="dateInput" required class="w-full px-2 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 transition text-sm bg-white text-gray-700">\
+          </div>\
+          <div class="flex-1">\
+            <label class="block text-xs font-medium text-gray-500 mb-1">\uc0\u20633 \u35387  (\u36984 \u22635 )</label>\
+            <input type="text" id="descInput" placeholder="\uc0\u20363 \u22914 \u65306 \u20845 \u27468 \u20185 \u29138 \u32905 ..." class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 transition">\
+          </div>\
+        </div>\
+\
+        <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-medium py-3 rounded-xl flex items-center justify-center gap-2 transition shadow-md shadow-pink-200">\
+          <i data-lucide="plus" class="w-5 h-5"></i> \uc0\u35352 \u19968 \u31558 \
+        </button>\
+      </form>\
+    </div>\
+\
+    <!-- \uc0\u25903 \u20986 \u21015 \u34920  -->\
+    <div class="bg-white border-t border-gray-100">\
+      <div class="px-6 py-4 border-b border-gray-50 flex items-center gap-2">\
+        <i data-lucide="receipt" class="w-5 h-5 text-pink-400 shrink-0"></i>\
+        <h3 class="font-semibold text-gray-700 whitespace-nowrap">\uc0\u25903 \u20986 \u26126 \u32048 </h3>\
+      </div>\
+      \
+      <div id="expenseList" class="max-h-60 overflow-y-auto no-scrollbar p-4 space-y-3">\
+        <!-- \uc0\u21015 \u34920 \u20839 \u23481 \u30001  JS \u21205 \u24907 \u29983 \u25104  -->\
+        <div class="text-center py-8 text-gray-400 text-sm">\
+          \uc0\u30446 \u21069 \u36996 \u27794 \u26377 \u20219 \u20309 \u33457 \u36027 \u32000 \u37636 \u21734 \u55356 \u57144 \
+        </div>\
+      </div>\
+    </div>\
+    \
+  </div>\
+\
+  <!-- \uc0\u25552 \u31034 \u35338 \u24687  Toast -->\
+  <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg transition-opacity duration-300 opacity-0 pointer-events-none z-50 text-sm font-medium flex items-center gap-2">\
+    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i> \uc0\u24050 \u35079 \u35069 \u20998 \u20139 \u36899 \u32080 \u65281 \
+  </div>\
+\
+  <script>\
+    // \uc0\u21021 \u22987 \u21270  Lucide \u22294 \u31034 \
+    lucide.createIcons();\
+\
+    // \uc0\u29376 \u24907 \u31649 \u29702 \
+    let expenses = [];\
+    let exchangeRate = 0.052;\
+    let showSettings = false;\
+\
+    // \uc0\u20998 \u39006 \u22294 \u31034 \u23565 \u25033 \u34920 \
+    const categoryIcons = \{\
+      '\uc0\u39154 \u39135 ': 'utensils',\
+      '\uc0\u36092 \u29289 ': 'shopping-bag',\
+      '\uc0\u25645 \u36554 ': 'train',\
+      '\uc0\u20303 \u23487 ': 'home',\
+      '\uc0\u27231 \u31080 ': 'plane',\
+      '\uc0\u20854 \u20182 \u20132 \u36890 ': 'car'\
+    \};\
+\
+    // DOM \uc0\u20803 \u32032 \u21443 \u32771 \
+    const els = \{\
+      shareBtn: document.getElementById('shareBtn'),\
+      toast: document.getElementById('toast'),\
+      settingsBtn: document.getElementById('toggleSettingsBtn'),\
+      settingsPanel: document.getElementById('settingsPanel'),\
+      exchangeRateInput: document.getElementById('exchangeRateInput'),\
+      \
+      totalJpy: document.getElementById('totalJpyDisplay'),\
+      totalHkd: document.getElementById('totalHkdDisplay'),\
+      bfTotal: document.getElementById('bfTotalDisplay'),\
+      gfTotal: document.getElementById('gfTotalDisplay'),\
+      settlement: document.getElementById('settlementDisplay'),\
+      \
+      amountInput: document.getElementById('amountInput'),\
+      previewHkd: document.getElementById('previewHkd'),\
+      categoryInput: document.getElementById('categoryInput'),\
+      payerInput: document.getElementById('payerInput'),\
+      dateInput: document.getElementById('dateInput'),\
+      descInput: document.getElementById('descInput'),\
+      expenseForm: document.getElementById('expenseForm'),\
+      \
+      expenseList: document.getElementById('expenseList'),\
+      \
+      magicInput: document.getElementById('magicInput'),\
+      magicSubmitBtn: document.getElementById('magicSubmitBtn'),\
+      magicBtnText: document.getElementById('magicBtnText'),\
+      \
+      generateInsightBtn: document.getElementById('generateInsightBtn'),\
+      insightBtnText: document.getElementById('insightBtnText'),\
+      insightResult: document.getElementById('insightResult'),\
+      insightText: document.getElementById('insightText'),\
+      \
+      apiError: document.getElementById('apiError')\
+    \};\
+\
+    // \uc0\u21021 \u22987 \u35373 \u23450 \u20170 \u26085 \u26085 \u26399 \
+    const setTodayDate = () => \{\
+      const today = new Date();\
+      const yyyy = today.getFullYear();\
+      const mm = String(today.getMonth() + 1).padStart(2, '0');\
+      const dd = String(today.getDate()).padStart(2, '0');\
+      els.dateInput.value = `$\{yyyy\}-$\{mm\}-$\{dd\}`;\
+    \};\
+    setTodayDate();\
+\
+    // \uc0\u24478  URL \u35712 \u21462 \u20998 \u20139 \u36039 \u26009 \
+    function loadFromUrl() \{\
+      try \{\
+        const hash = window.location.hash;\
+        if (hash.startsWith('#share=')) \{\
+          const encoded = hash.replace('#share=', '');\
+          const decoded = JSON.parse(decodeURIComponent(atob(encoded)));\
+          if (decoded.e) expenses = decoded.e;\
+          if (decoded.r) \{\
+            exchangeRate = decoded.r;\
+            els.exchangeRateInput.value = exchangeRate;\
+          \}\
+          // \uc0\u28165 \u38500  URL hash \u36991 \u20813 \u37325 \u26032 \u36617 \u20837 \u26178 \u19968 \u30452 \u35206 \u33995 \u26032 \u36039 \u26009 \
+          history.replaceState(null, null, window.location.pathname + window.location.search);\
+        \}\
+      \} catch (e) \{\
+        console.error("\uc0\u28961 \u27861 \u35299 \u26512 \u20998 \u20139 \u36899 \u32080 :", e);\
+      \}\
+    \}\
+    loadFromUrl(); // \uc0\u21021 \u22987 \u21270 \u26178 \u35712 \u21462 \
+\
+    // --- \uc0\u20107 \u20214 \u30435 \u32893 \u22120  ---\
+\
+    // \uc0\u20999 \u25563 \u35373 \u23450 \u38754 \u26495 \
+    els.settingsBtn.addEventListener('click', () => \{\
+      showSettings = !showSettings;\
+      els.settingsPanel.classList.toggle('hidden', !showSettings);\
+    \});\
+\
+    // \uc0\u29986 \u29983 \u20006 \u35079 \u35069 \u20998 \u20139 \u36899 \u32080 \
+    els.shareBtn.addEventListener('click', () => \{\
+      try \{\
+        const data = \{ e: expenses, r: exchangeRate \};\
+        // \uc0\u23559 \u36039 \u26009 \u36681 \u28858 \u23383 \u20018 \u20006 \u32232 \u30908 \u25104  Base64\
+        const encoded = btoa(encodeURIComponent(JSON.stringify(data)));\
+        // \uc0\u24314 \u31435 \u24118 \u26377  hash \u30340  URL\
+        const shareUrl = window.location.origin + window.location.pathname + window.location.search + '#share=' + encoded;\
+        \
+        // \uc0\u39023 \u31034  Toast \u21205 \u30059 \
+        const showToast = () => \{\
+          els.toast.classList.remove('opacity-0');\
+          setTimeout(() => els.toast.classList.add('opacity-0'), 3000);\
+        \};\
+\
+        // \uc0\u35079 \u35069 \u21040 \u21098 \u36028 \u31807  (\u30456 \u23481 \u19981 \u21516 \u29872 \u22659 )\
+        if (navigator.clipboard && window.isSecureContext) \{\
+          navigator.clipboard.writeText(shareUrl).then(showToast);\
+        \} else \{\
+          const textArea = document.createElement("textarea");\
+          textArea.value = shareUrl;\
+          document.body.appendChild(textArea);\
+          textArea.select();\
+          document.execCommand('copy');\
+          document.body.removeChild(textArea);\
+          showToast();\
+        \}\
+      \} catch (e) \{\
+        console.error("\uc0\u29986 \u29983 \u36899 \u32080 \u22833 \u25943 :", e);\
+      \}\
+    \});\
+\
+    // \uc0\u26356 \u26032 \u21295 \u29575 \
+    els.exchangeRateInput.addEventListener('input', (e) => \{\
+      exchangeRate = parseFloat(e.target.value) || 0;\
+      updateUI();\
+      updatePreviewHkd();\
+    \});\
+\
+    // \uc0\u21363 \u26178 \u25563 \u31639 \u28207 \u24163 \u38928 \u35261 \
+    els.amountInput.addEventListener('input', updatePreviewHkd);\
+\
+    function updatePreviewHkd() \{\
+      const amt = parseFloat(els.amountInput.value) || 0;\
+      els.previewHkd.innerText = `HK$ $\{(amt * exchangeRate).toFixed(2)\}`;\
+    \}\
+\
+    // \uc0\u25552 \u20132 \u34920 \u21934 \
+    els.expenseForm.addEventListener('submit', (e) => \{\
+      e.preventDefault();\
+      const amount = parseFloat(els.amountInput.value);\
+      if (!amount || isNaN(amount) || amount <= 0) return;\
+\
+      const category = els.categoryInput.value;\
+      const desc = els.descInput.value.trim();\
+      \
+      // \uc0\u34389 \u29702 \u39023 \u31034 \u26085 \u26399 \u26684 \u24335  (\u23559  YYYY-MM-DD \u36681 \u28858  MM\u26376 DD\u26085 )\
+      const dateVal = els.dateInput.value;\
+      let displayDate = "";\
+      if (dateVal) \{\
+        const d = new Date(dateVal);\
+        displayDate = d.toLocaleDateString('zh-HK', \{ month: 'short', day: 'numeric' \});\
+      \} else \{\
+        displayDate = new Date().toLocaleDateString('zh-HK', \{ month: 'short', day: 'numeric' \});\
+      \}\
+      \
+      const newExpense = \{\
+        id: Date.now(),\
+        description: desc || category,\
+        amount: amount,\
+        category: category,\
+        payer: els.payerInput.value,\
+        hkd: amount * exchangeRate,\
+        date: displayDate,     // \uc0\u32102 \u26126 \u32048 \u39023 \u31034 \u29992 \u30340 \u30701 \u26085 \u26399 \
+        fullDate: dateVal      // \uc0\u25490 \u24207 \u25110 \u20839 \u37096 \u20351 \u29992 \u30340 \u23436 \u25972 \u26085 \u26399 \
+      \};\
+\
+      expenses.unshift(newExpense); // \uc0\u21152 \u21040 \u26368 \u21069 \u38754 \
+      \
+      // \uc0\u28165 \u31354 \u34920 \u21934 \
+      els.amountInput.value = '';\
+      els.descInput.value = '';\
+      setTodayDate(); // \uc0\u35352 \u24115 \u24460 \u38928 \u35373 \u36339 \u22238 \u20170 \u22825 \
+      updatePreviewHkd();\
+      \
+      updateUI();\
+    \});\
+\
+    // \uc0\u21034 \u38500 \u32000 \u37636 \
+    window.deleteExpense = (id) => \{\
+      expenses = expenses.filter(exp => exp.id !== id);\
+      updateUI();\
+    \};\
+\
+    // --- \uc0\u26680 \u24515 \u36939 \u31639 \u33287 \u28210 \u26579  ---\
+\
+    function updateUI() \{\
+      // 1. \uc0\u35336 \u31639 \u32317 \u35336 \
+      let totalJpy = 0, bfJpy = 0, gfJpy = 0;\
+      \
+      expenses.forEach(exp => \{\
+        totalJpy += exp.amount;\
+        if (exp.payer === '\uc0\u30007 \u26379 \u21451 ') bfJpy += exp.amount;\
+        if (exp.payer === '\uc0\u22899 \u26379 \u21451 ') gfJpy += exp.amount;\
+      \});\
+\
+      // 2. \uc0\u26356 \u26032 \u25976 \u23383 \u39023 \u31034 \
+      els.totalJpy.innerText = `\'a5$\{totalJpy.toLocaleString()\}`;\
+      els.totalHkd.innerText = `\uc0\u8776  HK$$\{(totalJpy * exchangeRate).toLocaleString(undefined, \{minimumFractionDigits: 2, maximumFractionDigits: 2\})\}`;\
+      els.bfTotal.innerText = `\'a5$\{bfJpy.toLocaleString()\}`;\
+      els.gfTotal.innerText = `\'a5$\{gfJpy.toLocaleString()\}`;\
+\
+      // 3. \uc0\u35336 \u31639 \u20006 \u39023 \u31034 \u20998 \u24115 \
+      if (totalJpy === 0) \{\
+        els.settlement.innerHTML = "\uc0\u30446 \u21069 \u28961 \u38920 \u20998 \u24115 ";\
+      \} else \{\
+        const half = totalJpy / 2;\
+        let settlementHtml = "";\
+        \
+        if (bfJpy > half) \{\
+          const owes = bfJpy - half;\
+          settlementHtml = `<span class="font-bold">\uc0\u22899 \u26379 \u21451 </span> \u38656 \u32102  <span class="font-bold">\u30007 \u26379 \u21451 </span> <br/>\
+            <span class="text-lg font-bold text-pink-600 mt-1 inline-block">\'a5$\{owes.toLocaleString(undefined, \{maximumFractionDigits: 0\})\}</span>\
+            <span class="text-xs text-gray-500 ml-1">(HK$$\{(owes * exchangeRate).toLocaleString(undefined, \{minimumFractionDigits: 2, maximumFractionDigits: 2\})\})</span>`;\
+        \} else if (gfJpy > half) \{\
+          const owes = gfJpy - half;\
+          settlementHtml = `<span class="font-bold">\uc0\u30007 \u26379 \u21451 </span> \u38656 \u32102  <span class="font-bold">\u22899 \u26379 \u21451 </span> <br/>\
+            <span class="text-lg font-bold text-pink-600 mt-1 inline-block">\'a5$\{owes.toLocaleString(undefined, \{maximumFractionDigits: 0\})\}</span>\
+            <span class="text-xs text-gray-500 ml-1">(HK$$\{(owes * exchangeRate).toLocaleString(undefined, \{minimumFractionDigits: 2, maximumFractionDigits: 2\})\})</span>`;\
+        \} else \{\
+          settlementHtml = "\uc0\u24115 \u30446 \u21083 \u22909 \u24179 \u20998 \u65281 ";\
+        \}\
+        els.settlement.innerHTML = settlementHtml;\
+      \}\
+\
+      // 4. \uc0\u28210 \u26579 \u21015 \u34920 \
+      if (expenses.length === 0) \{\
+        els.expenseList.innerHTML = `<div class="text-center py-8 text-gray-400 text-sm">\uc0\u30446 \u21069 \u36996 \u27794 \u26377 \u20219 \u20309 \u33457 \u36027 \u32000 \u37636 \u21734 \u55356 \u57144 </div>`;\
+      \} else \{\
+        els.expenseList.innerHTML = expenses.map(exp => \{\
+          const iconName = categoryIcons[exp.category] || 'receipt';\
+          const payerBadgeClass = exp.payer === '\uc0\u30007 \u26379 \u21451 ' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700';\
+          \
+          return `\
+            <div class="flex items-center justify-between p-3 bg-gray-50 hover:bg-pink-50 rounded-xl transition group border border-transparent hover:border-pink-100">\
+              <div class="flex items-center gap-3">\
+                <div class="w-10 h-10 shrink-0 rounded-full bg-white flex items-center justify-center text-pink-500 shadow-sm border border-gray-100">\
+                  <i data-lucide="$\{iconName\}" class="w-4 h-4"></i>\
+                </div>\
+                <div>\
+                  <p class="font-medium text-gray-800">$\{exp.description\}</p>\
+                  <div class="flex items-center gap-2 text-xs text-gray-500 mt-1">\
+                    <span class="whitespace-nowrap px-1.5 py-0.5 rounded $\{payerBadgeClass\}">$\{exp.payer\}</span>\
+                    <span class="whitespace-nowrap">$\{exp.date\}</span>\
+                  </div>\
+                </div>\
+              </div>\
+              \
+              <div class="flex items-center gap-3 shrink-0">\
+                <div class="text-right">\
+                  <p class="font-bold text-gray-700">\'a5$\{exp.amount.toLocaleString()\}</p>\
+                  <p class="text-xs text-gray-400">HK$$\{exp.hkd.toLocaleString(undefined, \{minimumFractionDigits: 2, maximumFractionDigits: 2\})\}</p>\
+                </div>\
+                <button onclick="deleteExpense($\{exp.id\})" class="text-gray-300 hover:text-red-500 p-1 md:opacity-0 md:group-hover:opacity-100 transition focus:opacity-100">\
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>\
+                </button>\
+              </div>\
+            </div>\
+          `;\
+        \}).join('');\
+      \}\
+      \
+      // \uc0\u37325 \u26032 \u32362 \u35069 \u26032 \u21152 \u20837 \u30340  icons\
+      lucide.createIcons();\
+\
+      // \uc0\u25353 \u37397 \u29376 \u24907 \u26356 \u26032 \
+      els.generateInsightBtn.disabled = expenses.length === 0;\
+      if (expenses.length === 0) \{\
+        els.insightResult.classList.add('hidden');\
+        els.generateInsightBtn.classList.remove('hidden');\
+      \}\
+    \}\
+\
+    function showError(msg) \{\
+      if (msg) \{\
+        els.apiError.innerText = msg;\
+        els.apiError.classList.remove('hidden');\
+      \} else \{\
+        els.apiError.classList.add('hidden');\
+      \}\
+    \}\
+\
+    // --- Chrome Prompt API (window.ai) \uc0\u25972 \u21512  ---\
+\
+    async function checkChromeAIAvailability() \{\
+      if (!('ai' in window) || !('languageModel' in window.ai)) return false;\
+      const capabilities = await window.ai.languageModel.capabilities();\
+      return capabilities.available !== 'no';\
+    \}\
+\
+    // AI \uc0\u26234 \u33021 \u35352 \u24115 \
+    els.magicSubmitBtn.addEventListener('click', async () => \{\
+      const text = els.magicInput.value.trim();\
+      if (!text) return;\
+      \
+      els.magicSubmitBtn.disabled = true;\
+      els.magicBtnText.innerText = '\uc0\u34389 \u29702 \u20013 ...';\
+      showError('');\
+\
+      try \{\
+        const isAvailable = await checkChromeAIAvailability();\
+        if (!isAvailable) throw new Error("\uc0\u24744 \u30340 \u28687 \u35261 \u22120 \u23578 \u26410 \u25903 \u25588 \u25110 \u26410 \u21855 \u29992  Chrome \u20839 \u24314  AI (window.ai)\u12290 \u35531 \u30906 \u35469 \u24050 \u38283 \u21855 \u30456 \u38364 \u23526 \u39511 \u24615 \u21151 \u33021 \u12290 ");\
+\
+        const session = await window.ai.languageModel.create(\{\
+          systemPrompt: "\uc0\u20320 \u26159 \u19968 \u20491 \u23560 \u26989 \u30340 \u36039 \u26009 \u25552 \u21462 \u21161 \u25163 \u12290 \u35531 \u22196 \u26684 \u36981 \u23432 \u21482 \u36664 \u20986  JSON \u26684 \u24335 \u30340 \u35215 \u23450 \u65292 \u19981 \u35201 \u21253 \u21547 \u20219 \u20309  markdown \u27161 \u31844 \u65288 \u22914  ```json\u65289 \u25110 \u38989 \u22806 \u35299 \u37323 \u25991 \u23383 \u12290 "\
+        \});\
+\
+        // \uc0\u21152 \u20837 \u20170 \u22825 \u30340 \u26085 \u26399 \u20379  AI \u21028 \u26039 \u26152 \u22825 \u12289 \u21069 \u22825 \
+        const todayStr = els.dateInput.value; \
+        const prompt = `\uc0\u20170 \u22825 \u26159  $\{todayStr\}\u12290 \u35531 \u24478 \u20197 \u19979 \u25991 \u23383 \u25552 \u21462 \u35352 \u24115 \u36039 \u35338 \u65306 \\n"$\{text\}"\\n\\n\u24517 \u38920 \u22196 \u26684 \u22238 \u20659 \u20197 \u19979  JSON \u26684 \u24335 \u65306 \\n\{\\n  "amount": \u25976 \u23383  (\u20363 \u22914  500),\\n  "category": "\u39154 \u39135 " \u25110  "\u36092 \u29289 " \u25110  "\u25645 \u36554 " \u25110  "\u20303 \u23487 " \u25110  "\u27231 \u31080 " \u25110  "\u20854 \u20182 \u20132 \u36890 ",\\n  "payer": "\u30007 \u26379 \u21451 " \u25110  "\u22899 \u26379 \u21451 " (\u33509 \u28961 \u27861 \u21028 \u26039 \u65292 \u38928 \u35373 \u28858 "\u30007 \u26379 \u21451 "),\\n  "description": "\u25552 \u21462 \u20986 \u30340 \u31777 \u30701 \u20633 \u35387 ",\\n  "date": "YYYY-MM-DD \u26684 \u24335 \u30340 \u26085 \u26399  (\u33509 \u25552 \u21450 \u26152 \u22825 /\u21069 \u22825 \u35531 \u25512 \u31639 \u65292 \u33509 \u28961 \u25552 \u21450 \u21063 \u30452 \u25509 \u22238 \u20659  '$\{todayStr\}')"\\n\}`;\
+\
+        const responseText = await session.prompt(prompt);\
+        const cleanedText = responseText.replace(/```json/gi, '').replace(/```/g, '').trim();\
+        const result = JSON.parse(cleanedText);\
+\
+        if (result.amount) els.amountInput.value = result.amount;\
+        if (result.category) els.categoryInput.value = result.category;\
+        if (result.payer) els.payerInput.value = result.payer;\
+        if (result.description) els.descInput.value = result.description;\
+        if (result.date) els.dateInput.value = result.date;\
+        \
+        els.magicInput.value = '';\
+        updatePreviewHkd();\
+        \
+        if (session.destroy) session.destroy();\
+      \} catch (err) \{\
+        console.error(err);\
+        showError(err.message || 'AI \uc0\u20998 \u26512 \u22833 \u25943 \u65292 \u35531 \u30906 \u35469  JSON \u35299 \u26512 \u27491 \u30906 \u25110 \u30452 \u25509 \u25163 \u21205 \u36664 \u20837 \u12290 ');\
+      \} finally \{\
+        els.magicSubmitBtn.disabled = false;\
+        els.magicBtnText.innerText = '\uc0\u10024  \u22635 \u23531 ';\
+      \}\
+    \});\
+\
+    els.magicInput.addEventListener('keydown', (e) => \{\
+      if (e.key === 'Enter') \{\
+        e.preventDefault();\
+        els.magicSubmitBtn.click();\
+      \}\
+    \});\
+\
+    // AI \uc0\u26053 \u31243 \u20998 \u26512 \
+    els.generateInsightBtn.addEventListener('click', async () => \{\
+      if (expenses.length === 0) return;\
+      \
+      els.generateInsightBtn.disabled = true;\
+      els.insightBtnText.innerText = '\uc0\u20998 \u26512 \u20013 ...';\
+      showError('');\
+\
+      try \{\
+        const isAvailable = await checkChromeAIAvailability();\
+        if (!isAvailable) throw new Error("\uc0\u24744 \u30340 \u28687 \u35261 \u22120 \u23578 \u26410 \u25903 \u25588 \u25110 \u26410 \u21855 \u29992  Chrome \u20839 \u24314  AI (window.ai)\u12290 \u35531 \u30906 \u35469 \u24050 \u38283 \u21855 \u30456 \u38364 \u23526 \u39511 \u24615 \u21151 \u33021 \u12290 ");\
+\
+        const session = await window.ai.languageModel.create(\{\
+          systemPrompt: "\uc0\u20320 \u26159 \u19968 \u20491 \u24189 \u40664 \u30340 \u25088 \u24859 \u26053 \u34892 \u29702 \u36001 \u23567 \u24171 \u25163 \u12290 \u35531 \u29992 \u32321 \u39636 \u20013 \u25991 \u65288 \u21487 \u22846 \u38620 \u23569 \u37327 \u24291 \u26481 \u35441 \u65289 \u22238 \u31572 \u65292 \u20006 \u21152 \u19978 \u34920 \u24773 \u31526 \u34399  emoji\u12290 "\
+        \});\
+\
+        const expenseList = expenses.map(e => `$\{e.fullDate\}: $\{e.payer\} \uc0\u20184 \u20102  $\{e.amount\}\u20870  ($\{e.category\} - $\{e.description\})`).join('\\n');\
+        const prompt = `\uc0\u35531 \u26681 \u25818 \u20197 \u19979 \u24773 \u20406 \u26085 \u26412 \u26053 \u34892 \u30340 \u25903 \u20986 \u32000 \u37636 \u65292 \u23531 \u19968 \u27573 \u32004  2 \u21477 \u30340 \u36259 \u21619 \u20998 \u26512 \u25110 \u21520 \u27133 \u65288 \u20363 \u22914 \u35504 \u33457 \u22826 \u22810 \u12289 \u20160 \u40636 \u39006 \u21029 \u33457 \u26368 \u22810 \u65289 \u12290 \\n\\n\u25903 \u20986 \u32000 \u37636 \u65306 \\n$\{expenseList\}`;\
+\
+        const result = await session.prompt(prompt);\
+        \
+        els.insightText.innerText = result;\
+        els.insightResult.classList.remove('hidden');\
+        els.generateInsightBtn.classList.add('hidden'); // \uc0\u38577 \u34255 \u25353 \u37397 \u65292 \u39023 \u31034 \u32080 \u26524 \
+        \
+        if (session.destroy) session.destroy();\
+      \} catch (err) \{\
+        console.error(err);\
+        showError(err.message || '\uc0\u28961 \u27861 \u29986 \u29983 \u20998 \u26512 \u65292 \u35531 \u31245 \u24460 \u20877 \u35430 \u12290 ');\
+        els.generateInsightBtn.disabled = false;\
+        els.insightBtnText.innerText = '\uc0\u10024  AI \u20998 \u26512 \u25105 \u20497 \u30340 \u28040 \u36027 \u32722 \u24931 ';\
+      \}\
+    \});\
+\
+  </script>\
+</body>\
+</html>}
